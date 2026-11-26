@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveNow | Car Rental</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#202124;background:#f5f6f8}
+:root{--yellow:#ffcc00;--black:#151515;--gray:#666;--white:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ background:#151515;color:white;padding:17px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:29px;font-weight:1000;color:var(--yellow)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--yellow)}
+.hero{
+ background:linear-gradient(110deg,#111,#393939);
+ color:white;padding:70px 7% 90px;
+}
+.hero h1{font-size:43px;margin-bottom:15px}
+.hero p{color:#ddd;margin-bottom:30px}
+.search{
+ display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;
+ gap:10px;background:white;color:#222;
+ padding:14px;border-radius:10px;max-width:1200px
+}
+.field{padding:5px 10px;border-right:1px solid #ddd;min-width:0}
+.field label{display:block;font-size:11px;color:#666;margin-bottom:8px;font-weight:bold}
+.field input,.field select{
+ border:0;outline:none;width:100%;padding:8px;background:white
+}
+.yellow-btn{
+ background:var(--yellow);color:#111;border:0;
+ padding:14px 22px;border-radius:6px;font-weight:bold
+}
+.yellow-btn:hover{background:#e9b900}
+.container{padding:45px 7%;max-width:1500px;margin:auto}
+h2{font-size:27px;margin-bottom:22px}
+.features{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:18px;margin-bottom:45px
+}
+.feature{background:white;padding:22px;border-radius:9px}
+.feature h3{margin:10px 0;color:#222}
+.feature p{color:#666;font-size:14px;line-height:1.6}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:25px}
+.filters{background:white;padding:20px;border-radius:10px;height:max-content}
+.filters h3{margin-bottom:17px}
+.filters label{display:block;font-size:14px;margin:13px 0}
+.filters input{margin-right:7px}
+.filters button{width:100%;margin-top:12px}
+.btn{
+ background:var(--black);color:white;border:0;
+ padding:11px 16px;border-radius:6px;font-weight:bold
+}
+.btn:hover{background:#444}
+.car{
+ display:grid;grid-template-columns:250px 1fr 170px;
+ background:white;border-radius:12px;overflow:hidden;
+ margin-bottom:18px;box-shadow:0 2px 7px #ddd;
+ min-height:190px
+}
+.car img{width:100%;height:100%;min-height:190px;object-fit:cover}
+.car-info{padding:20px}
+.car-info h3{font-size:20px;margin-bottom:10px}
+.car-info p{color:#666;font-size:14px;line-height:1.8}
+.car-price{
+ padding:20px;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:flex-end;text-align:right
+}
+.price{font-size:23px;font-weight:bold;margin:10px 0}
+.results-top{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:20px;gap:10px;flex-wrap:wrap
+}
+.results-top select{padding:10px;border:1px solid #ccc;border-radius:5px}
+.tag{display:inline-block;background:#fff2bd;padding:5px 9px;border-radius:20px;font-size:12px}
+.empty{background:white;text-align:center;padding:30px;border-radius:10px}
+.modal{
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:10;justify-content:center;align-items:center;padding:15px
+}
+.modal.show{display:flex}
+.modal-content{
+ background:white;width:100%;max-width:550px;
+ max-height:90vh;overflow:auto;padding:25px;border-radius:12px
+}
+.modal-content input,.modal-content select{
+ width:100%;padding:12px;margin:8px 0 15px;
+ border:1px solid #ccc;border-radius:5px
+}
+.modal-content label{font-weight:bold;font-size:14px}
+.close{float:right;padding:7px 11px;border:0;border-radius:5px}
+.booking{
+ background:white;border-radius:9px;padding:20px;
+ margin:12px 0;line-height:1.9
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:white;margin-top:20px}
+th,td{padding:13px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eee}
+footer{background:#151515;color:white;text-align:center;padding:35px;line-height:2}
+.notice{font-size:12px;color:#777;margin-top:15px}
+@media(max-width:850px){
+ .search{grid-template-columns:1fr 1fr}
+ .layout{grid-template-columns:1fr}
+ .car{grid-template-columns:190px 1fr}
+ .car-price{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+}
+@media(max-width:550px){
+ .hero h1{font-size:31px}
+ .hero{padding:50px 5%}
+ .container{padding:30px 5%}
+ .search{grid-template-columns:1fr}
+ .field{border-right:0;border-bottom:1px solid #ddd}
+ .car{grid-template-columns:1fr}
+ .car img{height:190px}
+ .car-price{grid-column:auto}
+ nav{gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🚗 DriveNow</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#cars">Our Cars</a>
+  <a href="#bookings">My Bookings</a>
+  <a href="#admin">Admin</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>Find your perfect ride.</h1>
+ <p>Book your dream car. Drive anywhere. Travel comfortably.</p>
+
+ <div class="search">
+  <div class="field">
+   <label>PICKUP LOCATION</label>
+   <input id="location" placeholder="Enter city or location">
+  </div>
+  <div class="field">
+   <label>PICKUP DATE</label>
+   <input type="date" id="pickup">
+  </div>
+  <div class="field">
+   <label>RETURN DATE</label>
+   <input type="date" id="returnDate">
+  </div>
+  <div class="field">
+   <label>CAR TYPE</label>
+   <select id="searchCategory">
+    <option value="All">All Cars</option>
+    <option value="Economy">Economy</option>
+    <option value="Sedan">Sedan</option>
+    <option value="SUV">SUV</option>
+    <option value="Luxury">Luxury</option>
+   </select>
+  </div>
+  <button class="yellow-btn" onclick="searchCars()">SEARCH CARS</button>
+ </div>
+</section>
+
+<main class="container">
+
+<section>
+ <h2>Why Choose DriveNow?</h2>
+ <div class="features">
+  <div class="feature">
+   <div style="font-size:30px">🚘</div>
+   <h3>Wide Car Selection</h3>
+   <p>Choose from different vehicle categories.</p>
+  </div>
+  <div class="feature">
+   <div style="font-size:30px">💰</div>
+   <h3>Transparent Pricing</h3>
+   <p>See your rental cost before booking.</p>
+  </div>
+  <div class="feature">
+   <div style="font-size:30px">⚡</div>
+   <h3>Easy Booking</h3>
+   <p>Book your preferred vehicle in a few steps.</p>
+  </div>
+  <div class="feature">
+   <div style="font-size:30px">🔒</div>
+   <h3>Booking Management</h3>
+   <p>View your demo reservations in one place.</p>
+  </div>
+ </div>
+</section>
+
+<section id="cars">
+ <h2>Explore Our Cars</h2>
+
+ <div class="layout">
+  <aside class="filters">
+   <h3>Filter Cars</h3>
+
+   <h4>Car Category</h4>
+   <label><input type="radio" name="category" value="All" checked> All Cars</label>
+   <label><input type="radio" name="category" value="Economy"> Economy</label>
+   <label><input type="radio" name="category" value="Sedan"> Sedan</label>
+   <label><input type="radio" name="category" value="SUV"> SUV</label>
+   <label><input type="radio" name="category" value="Luxury"> Luxury</label>
+
+   <h4 style="margin-top:20px">Maximum Daily Price</h4>
+   <input type="range" id="maxPrice" min="3000" max="30000" step="1000" value="30000" oninput="document.getElementById('priceValue').textContent=this.value">
+   <p>PKR <span id="priceValue">30000</span></p>
+
+   <button class="btn" onclick="applyFilters()">Apply Filters</button>
+   <button class="yellow-btn" onclick="resetFilters()">Reset Filters</button>
+  </aside>
+
+  <div>
+   <div class="results-top">
+    <p id="resultCount">Available cars</p>
+    <select id="sort" onchange="applyFilters()">
+     <option value="recommended">Recommended</option>
+     <option value="low">Lowest Price</option>
+     <option value="high">Highest Price</option>
+    </select>
+   </div>
+   <div id="carList"></div>
+  </div>
+ </div>
+</section>
+
+<section id="bookings">
+ <h2>My Bookings</h2>
+ <div id="bookingList"></div>
+</section>
+
+<section id="admin">
+ <h2>Admin Dashboard</h2>
+ <div class="features">
+  <div class="feature"><h3>Total Bookings</h3><h2 id="totalBookings">0</h2></div>
+  <div class="feature"><h3>Confirmed</h3><h2 id="confirmedBookings">0</h2></div>
+  <div class="feature"><h3>Cancelled</h3><h2 id="cancelledBookings">0</h2></div>
+ </div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Reference</th>
+     <th>Customer</th>
+     <th>Car</th>
+     <th>Dates</th>
+     <th>Total</th>
+     <th>Status</th>
+     <th>Action</th>
+    </tr>
+   </thead>
+   <tbody id="adminTable"></tbody>
+  </table>
+ </div>
+ <p class="notice">Demo admin panel only. It has no authentication and is not suitable for real customer information.</p>
+</section>
+
+</main>
+
+<footer>
+ <h2 style="color:#ffcc00">DriveNow</h2>
+ <p>Your journey. Your car. Your freedom.</p>
+ <p>Independent car rental website demonstration.</p>
+ <p>© 2026 DriveNow. All rights reserved.</p>
+</footer>
+
+<!-- CAR DETAILS -->
+<div class="modal" id="detailsModal">
+ <div class="modal-content" id="detailsContent"></div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="modal" id="bookingModal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal('bookingModal')">✕</button>
+  <h2>Complete Your Booking</h2>
+  <div id="selectedCar"></div>
+
+  <form id="bookingForm">
+   <label>Full Name</label>
+   <input id="customerName" required placeholder="Enter your name">
+
+   <label>Email</label>
+   <input id="email" type="email" required placeholder="Enter your email">
+
+   <label>Phone Number</label>
+   <input id="phone" required placeholder="Enter phone number">
+
+   <label>Pickup Location</label>
+   <input id="bookingLocation" required placeholder="Enter pickup location">
+
+   <button class="yellow-btn" style="width:100%" type="submit">
+    CONFIRM DEMO BOOKING
+   </button>
+  </form>
+
+  <p class="notice">Demo reservation only. No real vehicle is reserved or payment collected.</p>
+ </div>
+</div>
+
+<script>
+
+// DEMO VEHICLE DATABASE
+
+const cars=[
+ {
+  id:1,name:"Toyota Corolla",
+  category:"Sedan",price:6500,
+  seats:5,transmission:"Automatic",
+  fuel:"Petrol",rating:4.8,
+  image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+  description:"Comfortable and reliable sedan for everyday travel."
+ },
+ {
+  id:2,name:"Honda Civic",
+  category:"Sedan",price:8500,
+  seats:5,transmission:"Automatic",
+  fuel:"Petrol",rating:4.9,
+  image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800",
+  description:"Modern sedan with a comfortable interior."
+ },
+ {
+  id:3,name:"Toyota Fortuner",
+  category:"SUV",price:14000,
+  seats:7,transmission:"Automatic",
+  fuel:"Diesel",rating:4.9,
+  image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+  description:"Spacious SUV for family trips and longer journeys."
+ },
+ {
+  id:4,name:"Suzuki Alto",
+  category:"Economy",price:3500,
+  seats:4,transmission:"Manual",
+  fuel:"Petrol",rating:4.5,
+  image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800",
+  description:"Budget-friendly compact car for city travel."
+ },
+ {
+  id:5,name:"Mercedes-Benz",
+  category:"Luxury",price:25000,
+  seats:5,transmission:"Automatic",
+  fuel:"Petrol",rating:5,
+  image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800",
+  description:"Premium luxury vehicle with a refined interior."
+ },
+ {
+  id:6,name:"Hyundai Tucson",
+  category:"SUV",price:11000,
+  seats:5,transmission:"Automatic",
+  fuel:"Petrol",rating:4.7,
+  image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800",
+  description:"Versatile SUV offering comfort and practicality."
+ }
+];
+
+let availableCars=[...cars];
+let selectedVehicle=null;
+let rentalDates={};
+
+function getBookings(){
+ try{
+  return JSON.parse(localStorage.getItem("driveNowBookings"))||[];
+ }catch{
+  return [];
+ }
+}
+
+function saveBookings(data){
+ localStorage.setItem("driveNowBookings",JSON.stringify(data));
+}
+
+function safe(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function getRentalDays(){
+ const start=new Date(rentalDates.pickup+"T00:00:00");
+ const end=new Date(rentalDates.returnDate+"T00:00:00");
+ return Math.ceil((end-start)/86400000);
+}
+
+function renderCars(data){
+ const list=document.getElementById("carList");
+
+ document.getElementById("resultCount").textContent=data.length+" cars found";
+
+ if(!data.length){
+  list.innerHTML='<div class="empty">No cars found. Try different filters.</div>';
+  return;
+ }
+
+ list.innerHTML=data.map(car=>`
+  <article class="car">
+   <img src="${car.image}" alt="${safe(car.name)}"
+    onerror="this.src='https://placehold.co/600x400?text=Car'">
+
+   <div class="car-info">
+    <h3>${safe(car.name)}</h3>
+    <span class="tag">${safe(car.category)}</span>
+    <p>👥 ${car.seats} Seats</p>
+    <p>⚙️ ${safe(car.transmission)}</p>
+    <p>⛽ ${safe(car.fuel)}</p>
+    <p>⭐ ${car.rating}/5</p>
+    <button class="btn" style="margin-top:10px"
+     onclick="showDetails(${car.id})">View Details</button>
+   </div>
+
+   <div class="car-price">
+    <div>
+     <small>Starting from</small>
+     <div class="price">PKR ${car.price.toLocaleString()}</div>
+     <small>per day · demo price</small>
+    </div>
+    <button class="yellow-btn" style="margin-top:12px"
+     onclick="startBooking(${car.id})">BOOK NOW</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+function searchCars(){
+ const location=document.getElementById("location").value.trim();
+ const pickup=document.getElementById("pickup").value;
+ const returnDate=document.getElementById("returnDate").value;
+ const category=document.getElementById("searchCategory").value;
+
+ if(!location){
+  alert("Please enter a pickup location.");
+  return;
+ }
+
+ if(!pickup||!returnDate){
+  alert("Please select pickup and return dates.");
+  return;
+ }
+
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ if(new Date(pickup+"T00:00:00")<today){
+  alert("Pickup date cannot be in the past.");
+  return;
+ }
+
+ if(new Date(returnDate+"T00:00:00")<=new Date(pickup+"T00:00:00")){
+  alert("Return date must be after pickup date.");
+  return;
+ }
+
+ rentalDates={pickup,returnDate,location};
+
+ availableCars=cars.filter(car=>
+  category==="All"||car.category===category
+ );
+
+ applyFilters();
+ document.getElementById("cars").scrollIntoView({behavior:"smooth"});
+}
+
+function applyFilters(){
+ const category=document.querySelector('input[name="category"]:checked').value;
+ const max=Number(document.getElementById("maxPrice").value);
+ const sort=document.getElementById("sort").value;
+
+ let data=availableCars.filter(car=>
+  (category==="All"||car.category===category)&&car.price<=max
+ );
+
+ if(sort==="low")data.sort((a,b)=>a.price-b.price);
+ if(sort==="high")data.sort((a,b)=>b.price-a.price);
+
+ renderCars(data);
+}
+
+function resetFilters(){
+ document.querySelector('input[name="category"][value="All"]').checked=true;
+ document.getElementById("maxPrice").value=30000;
+ document.getElementById("priceValue").textContent=30000;
+ document.getElementById("sort").value="recommended";
+ applyFilters();
+}
+
+function showDetails(id){
+ const car=cars.find(c=>c.id===id);
+ if(!car)return;
+
+ document.getElementById("detailsContent").innerHTML=`
+  <button class="close" onclick="closeModal('detailsModal')">✕</button>
+  <img src="${car.image}" alt="${safe(car.name)}"
+   style="width:100%;height:200px;object-fit:cover;border-radius:8px">
+  <h2 style="margin-top:15px">${safe(car.name)}</h2>
+  <p>Category: ${safe(car.category)}</p>
+  <p>⭐ Rating: ${car.rating}/5</p>
+  <p>👥 Seats: ${car.seats}</p>
+  <p>⚙️ Transmission: ${safe(car.transmission)}</p>
+  <p>⛽ Fuel: ${safe(car.fuel)}</p>
+  <p style="margin:12px 0">${safe(car.description)}</p>
+  <h3>PKR ${car.price.toLocaleString()} / day</h3>
+  <button class="yellow-btn" style="width:100%;margin-top:15px"
+   onclick="closeModal('detailsModal');startBooking(${car.id})">
+   BOOK THIS CAR
+  </button>
+ `;
+ document.getElementById("detailsModal").classList.add("show");
+}
+
+function startBooking(id){
+ selectedVehicle=cars.find(c=>c.id===id);
+ if(!selectedVehicle)return;
+
+ if(!rentalDates.pickup||!rentalDates.returnDate){
+  alert("Please search with pickup and return dates first.");
+  document.getElementById("home").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ const days=getRentalDays();
+ const total=days*selectedVehicle.price;
+
+ document.getElementById("selectedCar").innerHTML=`
+  <div style="background:#fff5ce;padding:15px;border-radius:8px;margin-bottom:15px;line-height:1.8">
+   <b>${safe(selectedVehicle.name)}</b><br>
+   Pickup: ${safe(rentalDates.pickup)}<br>
+   Return: ${safe(rentalDates.returnDate)}<br>
+   Rental duration: ${days} days<br>
+   Daily rate: PKR ${selectedVehicle.price.toLocaleString()}<br>
+   <h3>Total: PKR ${total.toLocaleString()}</h3>
+  </div>
+ `;
+
+ document.getElementById("bookingLocation").value=rentalDates.location||"";
+ document.getElementById("bookingModal").classList.add("show");
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!selectedVehicle)return;
+
+ const days=getRentalDays();
+
+ if(days<=0){
+  alert("Please select valid rental dates.");
+  return;
+ }
+
+ const booking={
+  id:"DN"+Date.now().toString().slice(-9),
+  customer:document.getElementById("customerName").value.trim(),
+  email:document.getElementById("email").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  location:document.getElementById("bookingLocation").value.trim(),
+  car:selectedVehicle.name,
+  price:selectedVehicle.price,
+  days,
+  pickup:rentalDates.pickup,
+  returnDate:rentalDates.returnDate,
+  total:selectedVehicle.price*days,
+  status:"Confirmed"
+ };
+
+ if(!booking.customer||!booking.email||!booking.phone||!booking.location){
+  alert("Please complete all fields.");
+  return;
+ }
+
+ const data=getBookings();
+ data.unshift(booking);
+ saveBookings(data);
+
+ closeModal("bookingModal");
+ this.reset();
+ selectedVehicle=null;
+
+ renderBookings();
+ renderAdmin();
+
+ alert("Demo booking successful! Reference: "+booking.id);
+ document.getElementById("bookings").scrollIntoView({behavior:"smooth"});
+});
+
+function renderBookings(){
+ const list=document.getElementById("bookingList");
+ const data=getBookings();
+
+ if(!data.length){
+  list.innerHTML='<div class="empty">No bookings yet. Search for a car to get started!</div>';
+  return;
+ }
+
+ list.innerHTML=data.map(b=>`
+  <div class="booking">
+   <h3>${safe(b.car)}</h3>
+   <p><b>Reference:</b> ${safe(b.id)}</p>
+   <p><b>Customer:</b> ${safe(b.customer)}</p>
+   <p><b>Pickup:</b> ${safe(b.pickup)}</p>
+   <p><b>Return:</b> ${safe(b.returnDate)}</p>
+   <p><b>Location:</b> ${safe(b.location)}</p>
+   <p><b>Duration:</b> ${b.days} days</p>
+   <h3>Total: PKR ${b.total.toLocaleString()}</h3>
+   <p><b>Status:</b> ${safe(b.status)}</p>
+   <button class="btn" style="margin-top:10px"
+    onclick="cancelBooking('${b.id}')">Cancel Demo Booking</button>
+  </div>
+ `).join("");
+}
+
+function cancelBooking(id){
+ if(!confirm("Cancel this demo booking?"))return;
+
+ const data=getBookings();
+ const booking=data.find(b=>b.id===id);
+
+ if(booking){
+  booking.status="Cancelled";
+  saveBookings(data);
+  renderBookings();
+  renderAdmin();
+ }
+}
+
+function renderAdmin(){
+ const data=getBookings();
+
+ document.getElementById("totalBookings").textContent=data.length;
+ document.getElementById("confirmedBookings").textContent=
+  data.filter(b=>b.status==="Confirmed").length;
+ document.getElementById("cancelledBookings").textContent=
+  data.filter(b=>b.status==="Cancelled").length;
+
+ document.getElementById("adminTable").innerHTML=data.map(b=>`
+  <tr>
+   <td>${safe(b.id)}</td>
+   <td>${safe(b.customer)}</td>
+   <td>${safe(b.car)}</td>
+   <td>${safe(b.pickup)} - ${safe(b.returnDate)}</td>
+   <td>PKR ${b.total.toLocaleString()}</td>
+   <td>${safe(b.status)}</td>
+   <td>
+    <button class="btn" onclick="adminCancel('${b.id}')">
+     Cancel
+    </button>
+   </td>
+  </tr>
+ `).join("");
+}
+
+function adminCancel(id){
+ cancelBooking(id);
+}
+
+// Modal close
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.classList.remove("show");
+ });
+});
+
+// Set date defaults
+const today=new Date();
+const tomorrow=new Date(today);
+tomorrow.setDate(today.getDate()+1);
+const dayAfter=new Date(today);
+dayAfter.setDate(today.getDate()+2);
+
+function dateFormat(d){
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+document.getElementById("pickup").value=dateFormat(tomorrow);
+document.getElementById("returnDate").value=dateFormat(dayAfter);
+document.getElementById("pickup").min=dateFormat(today);
+document.getElementById("returnDate").min=dateFormat(tomorrow);
+
+renderCars(cars);
+renderBookings();
+renderAdmin();
+
+</script>
+</body>
+</html>
